@@ -1,0 +1,7 @@
+import type { Metadata } from "next";
+import { Phone } from "lucide-react";
+import { EstimateForm } from "@/components/forms/EstimateForm";
+import { site } from "@/config/site";
+
+export const metadata: Metadata = { title: "Request a Free Estimate" };
+export default function RequestEstimatePage() { return <section className="navy-noise min-h-[780px] py-20 text-white lg:py-28"><div className="container grid gap-14 lg:grid-cols-[.8fr_1.2fr] lg:items-start"><div className="lg:sticky lg:top-28"><p className="eyebrow mb-6">Start your project</p><h1 className="display">Tell us what you need.</h1><p className="body-large mt-7 max-w-md text-slate-300">Share a few project details. A member of the A1 Electrical team will review your request and contact you directly.</p><div className="mt-10 space-y-5 text-slate-200"><p><span className="mr-3 font-bold text-[#ff3642]">01</span>Submit your information</p><p><span className="mr-3 font-bold text-[#ff3642]">02</span>A manager reviews the request</p><p><span className="mr-3 font-bold text-[#ff3642]">03</span>We contact you directly</p></div><a href={`tel:${site.phoneHref}`} className="mt-10 inline-flex items-center gap-3 text-xl font-semibold"><Phone className="text-[#ff3642]" /> {site.phone}</a></div><div className="rounded-[24px] bg-white p-6 text-[#0a1528] shadow-[0_35px_90px_rgba(0,0,0,.24)] md:p-10"><h2 className="mb-8 text-2xl font-semibold tracking-[-.03em]">Request a free estimate</h2><EstimateForm /></div></div></section>; }

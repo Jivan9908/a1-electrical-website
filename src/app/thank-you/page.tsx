@@ -1,0 +1,3 @@
+import Link from "next/link";
+import { Check } from "lucide-react";
+export default function ThankYouPage(){return <section className="navy-noise grid min-h-[720px] place-items-center px-5 py-24 text-center text-white"><div className="max-w-2xl"><span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#e30613]"><Check size={30}/></span><p className="eyebrow mt-8">Request received</p><h1 className="section-title mt-5">Thank you for contacting A1 Electrical.</h1><p className="body-large mx-auto mt-6 max-w-xl text-slate-300">A member of the team will review your request and contact you directly.</p><Link href="/" className="btn btn-light mt-9">Return to home</Link></div></section>}
