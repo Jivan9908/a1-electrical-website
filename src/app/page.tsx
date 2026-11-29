@@ -41,7 +41,9 @@ export default function Home() {
           <ServiceCard service={services[2]} className="lg:col-span-5" />
           <ServiceCard service={services[0]} className="lg:col-span-5" />
         </div>
-        <div className="mt-10 grid border-t border-slate-200 sm:grid-cols-2 lg:grid-cols-4">{services.slice(4, 8).map(service => <Link key={service.slug} href={`/services/${service.slug}`} className="group border-b border-slate-200 py-6 transition lg:pr-8"><p className="text-lg font-bold tracking-[-.02em] transition group-hover:text-[#e30613]">{service.name}</p><span className="mt-2 block text-sm font-semibold text-slate-500">View service</span></Link>)}</div>
+        <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {services.slice(4, 8).map(service => <CompactServiceCard key={service.slug} service={service} />)}
+        </div>
       </div>
     </section>
 
@@ -95,6 +97,10 @@ export default function Home() {
 
 function ServiceCard({ service, className = "", featured = false }: { service: typeof services[number]; className?: string; featured?: boolean }) {
   return <Link href={`/services/${service.slug}`} className={`image-group relative min-h-[360px] overflow-hidden rounded-[22px] ${className}`}><Image src={service.image} alt={service.name} fill className="image-zoom object-cover" sizes={featured ? "(max-width:1024px) 100vw,58vw" : "(max-width:1024px) 100vw,42vw"} /><div className="absolute inset-0 bg-gradient-to-t from-[#061225]/90 via-[#061225]/12 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-7 text-white md:p-9"><p className={`${featured ? "text-3xl md:text-4xl" : "text-2xl"} font-semibold tracking-[-.035em]`}>{service.name}</p><p className="mt-3 max-w-lg text-sm leading-6 text-slate-200 md:text-base">{service.short}</p></div></Link>;
+}
+
+function CompactServiceCard({ service }: { service: typeof services[number] }) {
+  return <Link href={`/services/${service.slug}`} className="image-group relative min-h-[280px] overflow-hidden rounded-[22px] sm:min-h-[320px]"><Image src={service.image} alt={service.name} fill className="image-zoom object-cover" sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" /><div className="absolute inset-0 bg-gradient-to-t from-[#061225]/90 via-[#061225]/12 to-transparent" /><div className="absolute inset-x-0 bottom-0 p-6 text-white"><p className="text-xl font-semibold tracking-[-.03em]">{service.name}</p><span className="mt-2 block text-sm font-semibold text-slate-200">View service</span></div></Link>;
 }
 
 function ProjectImage({ src, alt, label, className = "" }: { src: string; alt: string; label: string; className?: string }) {
